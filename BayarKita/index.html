@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BayarKita - Pembayaran Digital</title>
+
+    <!-- Menghubungkan CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-wallet"></i>
+            <span>BayarKita</span>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="tagihan">
+                <i class="fa-solid fa-file-invoice"></i>
+                Bayar Tagihan
+            </a>
+
+            <a href="#" class="nav-link" data-page="spp">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Biaya Kuliah
+            </a>
+
+            <a href="#" class="nav-link" data-page="pulsa">
+                <i class="fa-solid fa-mobile-screen"></i>
+                Pulsa & Data
+            </a>
+
+            <a href="#" class="nav-link" data-page="riwayat">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Riwayat
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>BayarKita v1.0</p>
+            <small>Digital Payment Simulator</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p>Selamat datang di BayarKita!</p>
+            </div>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Ganti tema">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span>Selamat datang kembali!</span>
+                    <h1>Semua pembayaran, lebih mudah.</h1>
+                    <p>Bayar tagihan dan isi pulsa dalam satu aplikasi.</p>
+                </div>
+
+                <i class="fa-solid fa-wallet banner-icon"></i>
+            </div>
+
+
+            <div class="balance-card">
+
+                <div>
+                    <p>Saldo Simulasi Anda</p>
+                    <h1 id="balance">Rp5.000.000</h1>
+                </div>
+
+                <i class="fa-solid fa-credit-card"></i>
+
+            </div>
+
+
+            <div class="section-heading">
+                <h3>Layanan Kami</h3>
+                <p>Pilih layanan yang ingin digunakan</p>
+            </div>
+
+
+            <div class="service-grid">
+
+                <button class="service-card" data-target="tagihan">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Listrik PLN</span>
+                </button>
+
+                <button class="service-card" data-target="tagihan">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>PDAM</span>
+                </button>
+
+                <button class="service-card" data-target="tagihan">
+                    <i class="fa-solid fa-wifi"></i>
+                    <span>Internet</span>
+                </button>
+
+                <button class="service-card" data-target="spp">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>SPP Kuliah</span>
+                </button>
+
+                <button class="service-card" data-target="pulsa">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>Pulsa</span>
+                </button>
+
+                <button class="service-card" data-target="pulsa">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Paket Data</span>
+                </button>
+
+            </div>
+
+
+            <div class="section-heading">
+                <h3>Promo Spesial</h3>
+            </div>
+
+            <div class="promo-card">
+                <h2>Bayar Lebih Praktis!</h2>
+                <p>Nikmati simulasi pembayaran digital dengan BayarKita.</p>
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN TAGIHAN -->
+        <section class="page" id="tagihan">
+
+            <div class="section-heading">
+                <h3>Bayar Tagihan</h3>
+                <p>Pilih kategori dan masukkan nomor pelanggan.</p>
+            </div>
+
+            <div class="content-card">
+
+                <label for="bill-category">Kategori Tagihan</label>
+
+                <select id="bill-category">
+                    <option value="pln">Listrik PLN</option>
+                    <option value="pdam">PDAM</option>
+                    <option value="internet">Internet</option>
+                    <option value="seminar">Seminar / Event</option>
+                </select>
+
+                <label for="customer-number">Nomor Pelanggan</label>
+
+                <input
+                    type="text"
+                    id="customer-number"
+                    placeholder="Masukkan nomor pelanggan"
+                >
+
+                <button class="primary-button" id="check-bill">
+                    Cek Tagihan
+                </button>
+
+                <div id="bill-result"></div>
+
+            </div>
+
+        </section>
+
+
+     <!-- HALAMAN SPP -->
+<section class="page" id="spp">
+
+    <div class="section-heading">
+        <h3>Biaya Kuliah / SPP</h3>
+        <p>Cek dan bayar cicilan biaya kuliah kamu.</p>
+    </div>
+
+    <div class="content-card">
+
+        <label for="nim">Nomor Induk Mahasiswa (NIM)</label>
+
+        <input
+            type="text"
+            id="nim"
+            maxlength="12"
+            inputmode="numeric"
+            placeholder="Masukkan 12 digit NIM"
+        >
+
+        <button class="primary-button" id="check-spp">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Lihat Tagihan Semester
+        </button>
+
+        <div id="spp-result"></div>
+
+    </div>
+
+</section>
+
+
+       
+<!-- HALAMAN PULSA -->
+<section class="page" id="pulsa">
+
+    <div class="section-heading">
+        <h3>Pulsa & Paket Data</h3>
+        <p>Isi ulang pulsa dan paket data dengan mudah.</p>
+    </div>
+
+    <div class="content-card">
+
+        <label for="phone-number">Nomor Handphone</label>
+
+        <input
+            type="tel"
+            id="phone-number"
+            placeholder="Contoh: 081234567890"
+            maxlength="13"
+            inputmode="numeric"
+        >
+
+        <small id="phone-message" class="form-message">
+            Masukkan nomor HP yang diawali angka 08.
+        </small>
+
+        <label for="provider">Provider</label>
+
+        <select id="provider">
+            <option value="">Provider terdeteksi otomatis</option>
+            <option value="Telkomsel">Telkomsel</option>
+            <option value="XL">XL Axiata</option>
+            <option value="Indosat">Indosat</option>
+            <option value="Tri">Tri (3)</option>
+            <option value="Smartfren">Smartfren</option>
+            <option value="Axis">Axis</option>
+        </select>
+
+        <label for="product-type">Jenis Produk</label>
+
+        <select id="product-type">
+            <option value="pulsa">Pulsa</option>
+            <option value="data">Paket Data</option>
+        </select>
+
+        <label for="pulsa-nominal">Pilih Produk</label>
+
+        <select id="pulsa-nominal">
+        </select>
+
+        <div id="pulsa-price"></div>
+
+        <button
+            class="primary-button"
+            id="buy-pulsa"
+            type="button"
+        >
+            Lanjutkan
+        </button>
+
+        <div id="pulsa-result"></div>
+
+    </div>
+
+</section>
+
+
+        <!-- HALAMAN RIWAYAT -->
+        <section class="page" id="riwayat">
+
+            <div class="section-heading">
+                <h3>Riwayat Transaksi</h3>
+                <p>Daftar semua transaksi kamu.</p>
+            </div>
+
+           <div class="content-card">
+
+    <div class="history-header">
+        <h3>Transaksi Terakhir</h3>
+
+        <button class="danger-button" id="clear-history">
+            <i class="fa-solid fa-trash"></i>
+            Hapus Riwayat
+        </button>
+    </div>
+
+    <!-- PENCARIAN RIWAYAT -->
+    <div class="history-search">
+        <input
+            type="text"
+            id="history-search"
+            placeholder="Cari ID, nama, atau nomor pelanggan..."
+        >
+    </div>
+
+    <!-- DAFTAR RIWAYAT -->
+    <div id="history-list">
+        <p>Belum ada transaksi.</p>
+    </div>
+
+</div>
+
+        </section>
+
+    </main>
+
+<!-- MODAL PEMBAYARAN -->
+<div class="payment-modal" id="payment-modal" aria-hidden="true">
+
+    <div class="payment-box">
+
+        <div class="modal-header">
+            <h2>Pilih Pembayaran</h2>
+
+            <button id="close-payment" aria-label="Tutup">
+                &times;
+            </button>
+        </div>
+
+        <p class="modal-description">
+            Pilih metode pembayaran yang kamu inginkan.
+        </p>
+
+        <!-- PILIHAN METODE -->
+        <div class="payment-methods">
+
+            <button class="method-card" data-method="va">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>
+                    <strong>Virtual Account</strong>
+                    <small>Transfer melalui bank</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="method-card" data-method="qris">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>
+                    <strong>QRIS</strong>
+                    <small>Scan kode QR simulasi</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="method-card" data-method="teller">
+                <i class="fa-solid fa-store"></i>
+                <span>
+                    <strong>Teller / Kasir</strong>
+                    <small>Bayar melalui kasir simulasi</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <!-- DETAIL METODE -->
+        <div id="payment-detail"></div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL STRUK -->
+<div class="payment-modal" id="receipt-modal" aria-hidden="true">
+
+    <div class="payment-box receipt-box">
+
+        <div id="receipt-content"></div>
+
+        <div class="receipt-actions no-print">
+
+            <button class="primary-button" onclick="window.print()">
+                <i class="fa-solid fa-print"></i>
+                Cetak Struk
+            </button>
+
+            <button class="secondary-button" id="close-receipt">
+                Selesai
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- NOTIFIKASI -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- JAVASCRIPT -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
